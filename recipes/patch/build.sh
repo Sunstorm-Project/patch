@@ -8,7 +8,8 @@ build_patch() {
     local dest="${STAGING}/patch"
     rm -rf "$dest" "${WORK}/patch-${VERSION}"
 
-    download "${URL}" "${SOURCES}/patch-${VERSION}.tar.xz"
+    download "${URL}" "${SOURCES}/patch-${VERSION}.tar.xz" || return 1
+    verify_sha256 "${SOURCES}/patch-${VERSION}.tar.xz" "${SHA256}" || return 1
     cd "$WORK" && tar xf "${SOURCES}/patch-${VERSION}.tar.xz"
 
     std_cross_build patch "${WORK}/patch-${VERSION}" "$dest" --disable-year2038 \
